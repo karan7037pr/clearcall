@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="1024" height="1024">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a2531"/><stop offset="1" stop-color="#0a0d12"/></linearGradient><radialGradient id="glow" cx="0.42" cy="0.5" r="0.45"><stop offset="0" stop-color="#3ecf8e" stop-opacity="0.22"/><stop offset="1" stop-color="#3ecf8e" stop-opacity="0"/></radialGradient></defs>
+<rect x="18" y="18" width="72" height="72" rx="16" fill="url(#bg)"/><rect x="18" y="18" width="72" height="72" rx="16" fill="url(#glow)"/>
+  <!-- camera body -->
+  <rect x="28" y="38" width="38" height="32" rx="8" fill="#f2f4f7"/>
+  <!-- camera lens -->
+  <path d="M68,49 L78.6,42.7 Q82,40.8 82,44.6 L82,63.4 Q82,67.2 78.6,65.3 L68,59 Z" fill="#f2f4f7"/>
+  <!-- AI sparkle -->
+  <path d="M47,44.5 Q48.3,52.7 56.5,54 Q48.3,55.3 47,63.5 Q45.7,55.3 37.5,54 Q45.7,52.7 47,44.5 Z" fill="#3ecf8e"/>
+  <!-- clarity glint -->
+  <path d="M35,26.5 Q35.7,30.3 39.5,31 Q35.7,31.7 35,35.5 Q34.3,31.7 30.5,31 Q34.3,30.3 35,26.5 Z" fill="#3ecf8e"/>
+</svg>

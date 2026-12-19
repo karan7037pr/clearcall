@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+*.log
+
+# Downloadable AI models served by the server (large; fetch with ml/ scripts)
+server/models/

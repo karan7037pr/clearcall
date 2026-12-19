@@ -1,0 +1,22 @@
+{
+  "name": "clearcall-signaling",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Signaling server for ClearCall: lets two phones find each other and exchange WebRTC offers/answers/ICE candidates.",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node smoke-test.js"
+  },
+  "engines": {
+    "node": ">= 22"
+  },
+  "dependencies": {
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}

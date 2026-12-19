@@ -1,0 +1,2 @@
+Silero VAD (MIT), https://github.com/snakers4/silero-vad
+The captions model (NVIDIA FastConformer English, CC BY 4.0) is downloaded on first use; see server/models.

@@ -1,0 +1,6 @@
+# CPU PyTorch: pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+numpy
+pillow
+opencv-python-headless
+scikit-image
+PyWavelets

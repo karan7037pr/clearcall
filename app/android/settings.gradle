@@ -1,0 +1,10 @@
+pluginManagement { includeBuild("../node_modules/@react-native/gradle-plugin") }
+plugins { id("com.facebook.react.settings") }
+extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autolinkLibrariesFromCommand() }
+rootProject.name = 'ClearCall'
+include ':app'
+include ':yuvconv'
+include ':denoise'
+// Build plugin: routes WebRTC's mic audio through the noise remover (see mic-hook/).
+includeBuild('mic-hook')
+includeBuild('../node_modules/@react-native/gradle-plugin')

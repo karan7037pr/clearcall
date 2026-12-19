@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ClearCall · Web</title>
+  <style>
+    :root {
+      --bg: #0e1116; --surface: #1b2028; --text: #f2f4f7; --muted: #8b94a3;
+      --accent: #3ecf8e; --on-accent: #06140d; --danger: #e5484d; --warn: #f5a524;
+      --overlay: rgba(0, 0, 0, 0.55);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+      font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    button, input { font: inherit; }
+
+    /* Join screen */
+    #join { max-width: 420px; margin: 0 auto; padding: 12vh 24px 24px; }
+    h1 { font-size: 34px; margin: 0; }
+    .subtitle { color: var(--muted); margin: 6px 0 32px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; }
+    .row { display: flex; gap: 8px; }
+    input {
+      flex: 1; min-width: 0; background: var(--surface); color: var(--text); border: 0;
+      border-radius: 10px; padding: 12px 14px; font-size: 16px;
+    }
+    input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .hint { color: var(--muted); font-size: 13px; margin-top: 8px; }
+    .btn {
+      border: 0; border-radius: 10px; padding: 12px 16px; cursor: pointer;
+      background: var(--surface); color: var(--accent); font-weight: 600;
+    }
+    .btn-primary {
+      width: 100%; margin-top: 28px; padding: 16px; border-radius: 12px;
+      background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 700;
+    }
+    .btn:disabled { opacity: 0.4; cursor: default; }
+
+    /* Call screen */
+    #call { position: fixed; inset: 0; background: #000; display: none; }
+    #call.active { display: block; }
+    #remote { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+    #local {
+      position: absolute; top: 16px; right: 16px; width: 220px; aspect-ratio: 4 / 3;
+      object-fit: cover; border-radius: 12px; background: var(--surface); transform: scaleX(-1);
+    }
+    .panel { position: absolute; left: 16px; background: var(--overlay); border-radius: 10px; padding: 10px 12px; }
+    #status { top: 16px; max-width: calc(100% - 270px); }
+    #status:empty { display: none; }
+    #stats { top: 16px; font-size: 13px; font-variant-numeric: tabular-nums; display: none; }
+    #stats.visible { display: block; }
+    #status:not(:empty) ~ #stats { top: 72px; }
+    .controls {
+      position: absolute; left: 0; right: 0; bottom: 24px;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    #weak {
+      border: 0; border-radius: 20px; padding: 8px 16px; cursor: pointer; font-weight: 600; font-size: 14px;
+      background: var(--overlay); color: var(--text);
+    }
+    #weak.on { background: var(--warn); color: #1a1000; }
+    .buttons { display: flex; gap: 16px; }
+    .round {
+      width: 64px; height: 64px; border-radius: 50%; cursor: pointer;
+      /* Solid enough to see on a black or dark video. */
+      background: rgba(42, 49, 60, 0.92); border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--text); font-size: 13px; font-weight: 600;
+    }
+    .round:hover { background: rgba(62, 70, 84, 0.95); }
+    .round.active { background: var(--text); color: var(--bg); }
+    .round.danger { background: var(--danger); }
+    #captions {
+      align-self: stretch; max-width: 720px; margin: 0 auto; width: calc(100% - 32px);
+      background: rgba(0,0,0,0.72); border-radius: 12px; padding: 10px 16px;
+      font-size: 20px; line-height: 1.35; font-weight: 600;
+    }
+    #captioning { align-self: center; background: var(--overlay); border-radius: 14px; padding: 4px 12px; font-size: 13px; }
+    #captions .old { color: rgba(255,255,255,0.65); font-size: 17px; font-weight: 500; }
+    #captions .hint { color: var(--muted, #8b94a3); font-size: 15px; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <main id="join">
+    <h1>ClearCall</h1>
+    <p class="subtitle">Web client · call your phone from this computer</p>
+
+    <label for="room">Room code</label>
+    <div class="row">
+      <input id="room" placeholder="Same code as on the phone" autocomplete="off" autocapitalize="none" spellcheck="false" />
+    </div>
+    <p class="hint">Enter the room code shown on the phone, or type a new one and enter it on the phone too.</p>
+
+    <button id="joinBtn" class="btn btn-primary" disabled>Join call</button>
+    <p id="joinError" class="hint" role="alert"></p>
+  </main>
+
+  <section id="call" aria-label="Call">
+    <video id="remote" autoplay playsinline></video>
+    <video id="local" autoplay playsinline muted></video>
+
+    <div id="status" class="panel" role="status"></div>
+    <div id="stats" class="panel"></div>
+
+    <div class="controls">
+      <div id="captions" aria-live="polite" hidden></div>
+      <div id="captioning" hidden>Captioning your voice for the other person (via Chrome's speech service)</div>
+      <button id="weak">Simulate weak network</button>
+      <div class="buttons">
+        <button id="micBtn" class="round">Mute</button>
+        <button id="camBtn" class="round">Cam off</button>
+        <button id="ccBtn" class="round" title="Show live captions of what the other person says">CC</button>
+        <button id="statsBtn" class="round active">Stats</button>
+        <button id="endBtn" class="round danger">End</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>

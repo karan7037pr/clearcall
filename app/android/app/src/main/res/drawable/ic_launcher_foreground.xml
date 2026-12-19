@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ClearCall logo: video camera + AI sparkle. Source: app/assets/brand/clearcall-logo.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+  <path android:fillColor="#F2F4F7" android:pathData="M36,38 H58 A8,8 0 0 1 66,46 V62 A8,8 0 0 1 58,70 H36 A8,8 0 0 1 28,62 V46 A8,8 0 0 1 36,38 Z"/>
+  <path android:fillColor="#F2F4F7" android:pathData="M68,49 L78.6,42.7 Q82,40.8 82,44.6 L82,63.4 Q82,67.2 78.6,65.3 L68,59 Z"/>
+  <path android:fillColor="#3ECF8E" android:pathData="M47,44.5 Q48.3,52.7 56.5,54 Q48.3,55.3 47,63.5 Q45.7,55.3 37.5,54 Q45.7,52.7 47,44.5 Z"/>
+  <path android:fillColor="#3ECF8E" android:pathData="M35,26.5 Q35.7,30.3 39.5,31 Q35.7,31.7 35,35.5 Q34.3,31.7 30.5,31 Q34.3,30.3 35,26.5 Z"/>
+</vector>

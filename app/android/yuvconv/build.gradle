@@ -1,0 +1,32 @@
+// Fast native colour conversion for the Enhance filter (camera YUV <-> model RGB).
+apply plugin: "com.android.library"
+
+def abis = (findProperty("reactNativeArchitectures") ?: "armeabi-v7a,arm64-v8a,x86,x86_64").split(",")
+
+android {
+    namespace "com.clearcall.yuv"
+    compileSdk rootProject.ext.compileSdkVersion
+    ndkVersion rootProject.ext.ndkVersion
+
+    defaultConfig {
+        minSdk rootProject.ext.minSdkVersion
+        ndk { abiFilters(*abis) }
+        externalNativeBuild {
+            cmake { cppFlags "-O3", "-fno-exceptions", "-fno-rtti" }
+        }
+    }
+    buildTypes {
+        // Always optimise: debug builds of this loop would be ~10x slower.
+        debug { externalNativeBuild { cmake { arguments "-DCMAKE_BUILD_TYPE=Release" } } }
+    }
+    externalNativeBuild {
+        cmake {
+            path "src/main/cpp/CMakeLists.txt"
+            version "3.22.1"
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

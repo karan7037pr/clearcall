@@ -1,0 +1,5 @@
+// Build plugin that routes WebRTC's microphone reads through ClearCall's noise remover.
+dependencyResolutionManagement {
+    repositories { google(); mavenCentral() }
+}
+rootProject.name = 'mic-hook'
